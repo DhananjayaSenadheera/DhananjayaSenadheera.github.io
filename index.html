@@ -85,6 +85,10 @@ nav .links a:hover{color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
 .chip{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--bg);white-space:nowrap}
 .alt .card,.alt .fact{background:var(--bg)}.alt .chip,.alt .card .ico{background:var(--card)}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:center}
+.card.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.card.wide .info{display:flex;flex-direction:column;gap:12px}
+@media(max-width:860px){.card.wide{grid-template-columns:minmax(0,1fr);gap:20px}}
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
 .skills h3{font-size:17px;margin-bottom:12px;color:var(--ink)}
@@ -178,6 +182,18 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--m
 <div class="wrap">
 <h2>Selected projects</h2>
 <div class="grid">
+<article class="card wide">
+<picture>
+<source media="(prefers-reduced-motion:reduce)" srcset="taskboard-still.png">
+<img src="taskboard.gif" alt="Taskboard in use: a new task is created and dragged to In progress, then an AI agent moves its own tasks and the progress chart updates." width="1080" height="608" loading="lazy">
+</picture>
+<div class="info">
+<div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v11h-4zM16 4h4v7h-4z"/></svg></div>
+<h3>Taskboard</h3>
+<p>A self-hosted task board where people and AI agents work side by side. Agents get their own tasks through an API or from Claude over MCP, every open board updates live, and GitHub pull requests move tasks along.</p>
+<div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">MCP</span></div>
+</div>
+</article>
 <article class="card">
 <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 3 6 6 6 10a6 6 0 0 1-12 0c0-4 2-7 6-10z"/><path d="M12 21v-8"/></svg></div>
 <h3>AI-powered ESG scoring platform</h3>
