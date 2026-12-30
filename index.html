@@ -12,9 +12,12 @@
 /* VOICE: calm, confident engineer-founder; few words, exact facts.
    IDEA: a system architecture diagram: nodes and links, the way DJ thinks.
    PICTURE: headshot as the central node of a live service network.
-   COLOUR and TYPE: dark slate ground, teal accent (matches cover and headshots); Space Grotesk + Inter.
+   COLOUR and TYPE: warm light or near-black ground, purple accent, black menu bar; Space Grotesk + Inter.
    LAYOUT: hero composition, then full-width bands to the footer. */
-:root{color-scheme:dark;--bg:#1b2128;--bg2:#222932;--card:#262e38;--line:#36414d;--ink:#e9eef3;--muted:#aab6c2;--accent:#4fb3cf;--accent2:#1f3a44}
+:root{color-scheme:light;--bg:#f5f4f1;--bg2:#ffffff;--card:#ffffff;--side:#141416;--ink:#1f1e1d;--muted:#6b6a66;--line:#c9c4b9;--accent:#6d5bd0;--onacc:#ffffff;--good:#2f6b4f}
+/* Dark theme: follows the computer's setting unless the visitor picks Light or Dark. Keep both lines the same. */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111113;--bg2:#19191c;--card:#19191c;--side:#0c0c0e;--ink:#ececef;--muted:#a1a1aa;--line:#3a3a40;--accent:#8f7ff0;--onacc:#111113;--good:#7fbf9a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111113;--bg2:#19191c;--card:#19191c;--side:#0c0c0e;--ink:#ececef;--muted:#a1a1aa;--line:#3a3a40;--accent:#8f7ff0;--onacc:#111113;--good:#7fbf9a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -22,33 +25,38 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;text-wrap
 h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px}
 h3{font-size:20px;line-height:1.25}
 p{margin:0 0 14px;max-width:68ch}
-a{color:var(--accent)}a:hover{color:#8fd6ea}
+a{color:var(--accent)}a:hover{color:var(--ink)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1180px;margin:0 auto}
 .band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
 .alt{background:var(--bg2)}
 /* nav */
-header{position:sticky;top:0;z-index:10;background:rgba(27,33,40,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:1280px;margin:0 auto}
-.logo{font:700 20px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;padding:8px 0}
-.logo span{color:var(--accent)}
+header{position:sticky;top:0;z-index:10;background:var(--side);border-bottom:1px solid #3a3a40}
+nav{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:12px max(5vw,16px,calc((100% - 1180px)/2))}
+.logo{font:700 20px "Space Grotesk",sans-serif;color:#ececef;text-decoration:none;margin-right:auto;padding:8px 0}
+.logo span{color:#8f7ff0}
 nav .links{display:flex;gap:4px 18px;flex-wrap:wrap}
-nav .links a{color:var(--muted);text-decoration:none;font-size:15px;padding:10px 2px}
-nav .links a:hover{color:var(--ink)}
+nav .links a{color:#b9b9c1;text-decoration:none;font-size:15px;padding:10px 2px}
+nav .links a:hover{color:#fff}
+.theme{display:flex;border:1px solid #3a3a40;border-radius:8px;padding:2px}
+.theme[hidden]{display:none}
+.theme button{font:500 13px/1.5 Inter,system-ui,sans-serif;border:0;border-radius:6px;padding:7px 11px;background:transparent;color:#b9b9c1;cursor:pointer}
+.theme button:hover{color:#fff}
+.theme button[aria-pressed=true]{background:#2b2b30;color:#fff}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .hero h1{font-size:clamp(40px,6vw,64px);margin:6px 0 18px}
 .role{font-size:18px;color:var(--muted);margin-bottom:8px}
-.lead{font-size:19px;color:#cfd8e1;margin-bottom:28px}
+.lead{font-size:19px;color:var(--muted);margin-bottom:28px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--ink);background:var(--card)}
 .btn:hover{border-color:var(--accent);color:var(--ink)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#0f2a33}
-.btn.primary:hover{background:#7ccbe0;color:#0f2a33}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
+.btn.primary:hover{color:var(--onacc);filter:brightness(1.08)}
 .btn svg{width:18px;height:18px}
 .pic{position:relative;aspect-ratio:1/1;width:100%;max-width:520px;justify-self:center}
-.pic svg{position:absolute;inset:0;width:100%;height:100%}
-.pic img{position:absolute;left:18%;top:18%;width:64%;height:64%;object-fit:cover;border-radius:50%;border:3px solid var(--accent);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.pic svg{color:var(--accent);position:absolute;inset:0;width:100%;height:100%}
+.pic img{position:absolute;left:18%;top:18%;width:64%;height:64%;object-fit:cover;border-radius:50%;border:3px solid var(--accent)}
 .pulse{animation:pulse 3.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.pulse{animation:none}html{scroll-behavior:auto}}
@@ -65,16 +73,18 @@ nav .links a:hover{color:var(--ink)}
 .timeline li.now::before{background:var(--accent)}
 .when{font-size:14px;color:var(--muted);white-space:nowrap}
 .org{color:var(--accent);font-weight:600}
-.timeline p{color:#cfd8e1;margin:8px 0 0}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--accent2);color:#bfeaf5;margin-left:8px;vertical-align:middle}
+.timeline p{color:var(--muted);margin:8px 0 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--good);margin-left:8px;vertical-align:middle}
+.tag::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:middle}
 /* projects */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
-.card .ico{width:44px;height:44px;border-radius:12px;background:var(--accent2);display:grid;place-items:center}
+.card .ico{width:44px;height:44px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}
 .card .ico svg{width:24px;height:24px;stroke:var(--accent)}
-.card p{color:#cfd8e1;margin:0}
+.card p{color:var(--muted);margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
-.chip{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:#dce3ea;background:#1f262e;white-space:nowrap}
+.chip{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--bg);white-space:nowrap}
+.alt .card,.alt .fact{background:var(--bg)}.alt .chip,.alt .card .ico{background:var(--card)}
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
 .skills h3{font-size:17px;margin-bottom:12px;color:var(--ink)}
@@ -84,13 +94,14 @@ nav .links a:hover{color:var(--ink)}
 .edu .when{display:block;margin-bottom:6px}
 /* contact */
 .contact{text-align:center}
-.contact p{margin:0 auto 26px;color:#cfd8e1}
+.contact p{margin:0 auto 26px;color:var(--muted)}
 .contact .btns{justify-content:center}
-.mail{margin-top:18px;color:var(--muted);font-size:15px}
+.contact .mail{margin-top:20px;color:var(--muted);font-size:15px}
 footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--muted);font-size:14px;text-align:center}
 @media(max-width:860px){.hero,.about{grid-template-columns:minmax(0,1fr)}.pic{max-width:380px;order:-1}}
-@media(max-width:600px){.lead{font-size:17px}.timeline li{padding-left:22px}.tag{margin-left:0;margin-top:4px}}
+@media(max-width:600px){html{scroll-padding-top:128px}nav .links{order:3;width:100%;justify-content:space-between;gap:4px 10px}nav .links a{font-size:14px}.lead{font-size:17px}.timeline li{padding-left:22px}.tag{margin-left:0;margin-top:4px}}
 </style>
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <header>
@@ -99,6 +110,7 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--m
 <div class="links">
 <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
 </div>
+<div class="theme" role="group" aria-label="Theme" hidden><button type="button" data-set="light">Light</button><button type="button" data-set="dark">Dark</button><button type="button" data-set="auto">Auto</button></div>
 </nav>
 </header>
 
@@ -117,11 +129,11 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--m
 </div>
 <div class="pic" role="img" aria-label="Portrait of Dhananjaya at the centre of a network of connected services">
 <svg viewBox="0 0 400 400" aria-hidden="true">
-<g stroke="#4fb3cf" stroke-opacity=".35" stroke-width="1.5" fill="none">
+<g stroke="currentColor" stroke-opacity=".35" stroke-width="1.5" fill="none">
 <path d="M200 200 L40 70 M200 200 L360 60 M200 200 L380 250 M200 200 L300 380 M200 200 L70 360 M200 200 L20 220"/>
 <path d="M40 70 L120 20 M360 60 L300 10 M380 250 L395 330 M70 360 L150 395 M20 220 L10 300"/>
 </g>
-<g fill="#4fb3cf">
+<g fill="currentColor">
 <circle class="pulse" cx="40" cy="70" r="7"/><circle cx="360" cy="60" r="6"/><circle class="pulse" cx="380" cy="250" r="8" style="animation-delay:1s"/>
 <circle cx="300" cy="380" r="6"/><circle class="pulse" cx="70" cy="360" r="7" style="animation-delay:2s"/><circle cx="20" cy="220" r="5"/>
 <circle cx="120" cy="20" r="4" fill-opacity=".6"/><circle cx="300" cy="10" r="4" fill-opacity=".6"/><circle cx="395" cy="330" r="4" fill-opacity=".6"/><circle cx="150" cy="395" r="4" fill-opacity=".6"/><circle cx="10" cy="300" r="4" fill-opacity=".6"/>
@@ -225,5 +237,18 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--m
 </main>
 
 <footer>© 2026 Dhananjaya Senadheera · Exeter, United Kingdom</footer>
+<script>
+{
+  const root=document.documentElement,box=document.querySelector('.theme'),btns=box.querySelectorAll('button');
+  const show=()=>btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===(root.dataset.theme||'auto')));
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    const t=b.dataset.set;
+    if(t==='auto')delete root.dataset.theme;else root.dataset.theme=t;
+    try{if(t==='auto')localStorage.removeItem('theme');else localStorage.setItem('theme',t)}catch(e){}
+    show();
+  }));
+  show();box.hidden=false;
+}
+</script>
 </body>
 </html>
