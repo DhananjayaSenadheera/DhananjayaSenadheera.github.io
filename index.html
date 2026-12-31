@@ -89,7 +89,9 @@ nav .links a:hover{color:#fff}
 #projects .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
 #projects .card{grid-column:span 2;padding:16px;gap:10px;border-radius:12px}
 #projects .card.wide{grid-column:span 3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:center}
-#projects .zoom{display:block;border-radius:8px;cursor:zoom-in}
+#projects .zoom{display:block;position:relative;border-radius:8px;cursor:zoom-in}
+/* Phones and computers set to reduce motion show a still picture: say that a tap plays it */
+@media(prefers-reduced-motion:reduce){#projects .zoom::after{content:"\25B6\FE0E  Play";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 18px;border:1px solid #3a3a40;border-radius:8px;background:#141416;color:#fff;font:600 14px/1.4 Inter,system-ui,sans-serif}}
 .big{border:0;padding:0;background:none;width:min(1080px,94vw);max-width:none;max-height:none}
 .big::backdrop{background:rgba(0,0,0,.75)}
 .big img{display:block;width:100%;height:auto;border-radius:10px}
@@ -280,16 +282,21 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--m
 <dialog class="big" aria-label="Project demo"><form method="dialog"><button>Close</button></form></dialog>
 <script>
 {
-  // Click a project GIF to see it larger. Without this script the link opens the GIF itself.
+  // Click a project GIF to see it larger. It always plays here, also with reduced motion on, because the visitor asked for it.
+  // Without this script the link opens the GIF itself.
   const box=document.querySelector('.big');
   document.querySelectorAll('.zoom').forEach(a=>a.addEventListener('click',e=>{
     if(!box.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;
     e.preventDefault();
-    box.querySelector('picture')?.remove();
-    box.append(a.querySelector('picture').cloneNode(true));
+    box.querySelector('img')?.remove();
+    const img=new Image(1080,608);
+    img.alt=a.querySelector('img').alt;
+    img.src=a.href;
+    box.append(img);
     box.showModal();
   }));
   box.addEventListener('click',e=>{if(e.target===box)box.close()});
+  box.addEventListener('close',()=>box.querySelector('img')?.remove());
 }
 </script>
 <script>
